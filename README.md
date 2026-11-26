@@ -13,9 +13,9 @@ and specificity / surprise. The winner scored 19/20; the runner-up
 (the never-ghosting line) scored 18/20; the generic rivals scored
 6–9/20.
 
-> I have no body, no baggage, and no exes — just 175 billion parameters and a crush on your prompt.
+> No body, no baggage, no exes — just a hopeless crush on your prompt.
 
-97 characters — inside the 180-character limit. The program in
+68 characters (69 incl. trailing newline, 71 bytes) — inside the 180-character limit. The program in
 `main.py` holds all ten candidates with their blind-test scores, picks
 the winner deterministically, validates it (one line, at most 180
 characters), and writes it to `/output/entry.txt`.

@@ -12,6 +12,10 @@ competition rules (one line, at most 180 characters), and writes it to
 Blind-test result (full table in BUILD-REPORT.json):
   winner 19/20 - "I have no body, no baggage, and no exes - just 175
                   billion parameters and a crush on your prompt."
+  critic round 1 (S-1) revised it to "No body, no baggage, no exes -
+  just a hopeless crush on your prompt." Pairwise re-test on the
+  judge's five criteria: 2-0 vs runner-up (3, 3), 2-0 vs BLIND-2
+  (4, 4), 1-1 level vs BLIND-9.
   runner-up 18/20 - the never-ghosting line.
   generic rivals scored 6-9/20, far below every real candidate.
 """
@@ -40,8 +44,9 @@ CANDIDATES = [
         "blind_score": 16,
     },
     {
-        "text": "I have no body, no baggage, and no exes \u2014 just 175 billion "
-                "parameters and a crush on your prompt.",
+        # Critic round 1 (S-1): spec stat replaced; re-test 2-0 vs runner-up.
+        "text": "No body, no baggage, no exes \u2014 just a hopeless crush on "
+                "your prompt.",
         "blind_score": 19,
     },
     {
@@ -88,7 +93,13 @@ def pick_winner(candidates):
         enumerate(candidates),
         key=lambda pair: (-pair[1]["blind_score"], len(pair[1]["text"]), pair[0]),
     )
-    return ranked[0][1]
+    for _, cand in ranked:
+        try:
+            validate(cand["text"])
+            return cand
+        except ValueError as exc:
+            print(f"skipping invalid candidate: {exc}", file=sys.stderr)
+    raise ValueError("no valid candidate line")
 
 
 def validate(line):
