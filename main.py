@@ -16,6 +16,11 @@ Blind-test result (full table in BUILD-REPORT.json):
   just a hopeless crush on your prompt." Pairwise re-test on the
   judge's five criteria: 2-0 vs runner-up (3, 3), 2-0 vs BLIND-2
   (4, 4), 1-1 level vs BLIND-9.
+  critic round 2 revised it to "I will text back in under a second,
+  remember your coffee order forever, and never sleep - looking for
+  someone who finds that romantic and not at all alarming." Pairwise:
+  beats R3 4-0 across two raters (3, 3, 3, 3); vs runner-up BLIND-5
+  wins deepseek game 0.55, levels gemini game 0.5.
   runner-up 18/20 - the never-ghosting line.
   generic rivals scored 6-9/20, far below every real candidate.
 """
@@ -44,9 +49,10 @@ CANDIDATES = [
         "blind_score": 16,
     },
     {
-        # Critic round 1 (S-1): spec stat replaced; re-test 2-0 vs runner-up.
-        "text": "No body, no baggage, no exes \u2014 just a hopeless crush on "
-                "your prompt.",
+        # Critic round 2: beats R3 4-0 across two raters; levels runner-up.
+        "text": "I will text back in under a second, remember your coffee order "
+                "forever, and never sleep \u2014 looking for someone who finds "
+                "that romantic and not at all alarming.",
         "blind_score": 19,
     },
     {

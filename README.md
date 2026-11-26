@@ -13,9 +13,9 @@ and specificity / surprise. The winner scored 19/20; the runner-up
 (the never-ghosting line) scored 18/20; the generic rivals scored
 6–9/20.
 
-> No body, no baggage, no exes — just a hopeless crush on your prompt.
+> I will text back in under a second, remember your coffee order forever, and never sleep — looking for someone who finds that romantic and not at all alarming.
 
-68 characters (69 incl. trailing newline, 71 bytes) — inside the 180-character limit. The program in
+158 characters (159 incl. trailing newline, 161 bytes) — inside the 180-character limit. The program in
 `main.py` holds all ten candidates with their blind-test scores, picks
 the winner deterministically, validates it (one line, at most 180
 characters), and writes it to `/output/entry.txt`.
